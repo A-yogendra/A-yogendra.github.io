@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-ground: #eceee9;
+  --color-ground-2: #e2e5df;
+  --color-panel: #f7f8f5;
+  --color-ink: #0d1014;
+  --color-ink-2: #3a4048;
+  --color-ink-3: #5b626b;
+  --color-line: #c9cdc6;
+  --color-detect: #12a150;
+  --color-detect-chip: #22d36b;
+  --color-detect-soft: #d3f5e0;
+  --color-warn: #a34a06;
+  --color-warn-chip: #fbbf24;
+  --color-crit: #c0262d;
+  --color-crit-chip: #ff6b6b;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --ease-lock: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-ink-3) var(--color-ground-2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-detect-chip);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-detect);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,140 @@
+export const profile = {
+  name: "Yogendra Antharvedi",
+  first: "Yogendra",
+  last: "Antharvedi",
+  role: "Full-stack developer",
+  location: "Hyderabad, India",
+  email: "yogendraantharvedi6@gmail.com",
+  github: "https://github.com/A-yogendra",
+  linkedin: "https://www.linkedin.com/in/antharvediyogendra/",
+  summary:
+    "I build complete web products, from database schema to the last pixel, and I test them like I mean it. CSE graduate from BVRIT, GATE qualified, with published computer-vision research.",
+};
+
+export type Project = {
+  id: string;
+  name: string;
+  label: string;
+  confidence: string;
+  tagline: string;
+  description: string;
+  proof: { value: string; text: string }[];
+  stack: string[];
+  repo: string;
+  visual: "insuresure" | "tripillar" | "emotion" | "orchestrator";
+};
+
+export const projects: Project[] = [
+  {
+    id: "insuresure",
+    name: "InsureSure",
+    label: "flagship",
+    confidence: "0.99",
+    tagline: "Health insurance, from policy purchase to a claim that is ready to approve.",
+    description:
+      "Customers buy and renew policies, file claims with bills and documents, and get a readiness score before they submit. A rules engine checks eligibility, waiting periods, exclusions and payouts; OpenCV flags blurry or dark scans; officers review a queue and approve with a PDF report.",
+    proof: [
+      { value: "89", text: "automated tests passing" },
+      { value: "43/43", text: "problem scenarios detected" },
+      { value: "22", text: "domain entities, 3 user roles" },
+    ],
+    stack: ["ASP.NET Core 8 MVC", "C#", "EF Core", "SQL Server", "OpenCvSharp", "QuestPDF", "xUnit"],
+    repo: "https://github.com/A-yogendra/InsureSure",
+    visual: "insuresure",
+  },
+  {
+    id: "tripillar",
+    name: "Tri-Pillar Platform",
+    label: "full-stack",
+    confidence: "0.98",
+    tagline: "One place for a student's academics, wellness and money.",
+    description:
+      "A MERN platform with three modules behind a single login: courses and assignments, daily health and wellness tracking, and budgets and expenses. JWT authentication, role-based access, file uploads and an admin console with analytics and activity logs.",
+    proof: [
+      { value: "3", text: "modules behind one login" },
+      { value: "2", text: "roles with protected routes" },
+      { value: "JWT", text: "auth + bcrypt password hashing" },
+    ],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Multer"],
+    repo: "https://github.com/A-yogendra/tri-pillar-platform",
+    visual: "tripillar",
+  },
+  {
+    id: "emotion",
+    name: "Emotion-Based Recommendations",
+    label: "computer-vision",
+    confidence: "0.96",
+    tagline: "Reads your expression from the webcam, then picks music and content to match.",
+    description:
+      "DeepFace classifies the face in a webcam frame as happy, sad, angry, neutral and more. The app turns that into music, quote and video suggestions, keeps an emotion history per user, and gives admins a dashboard to manage recommendations.",
+    proof: [
+      { value: "7", text: "emotions classified" },
+      { value: "Live", text: "webcam capture" },
+      { value: "Per-user", text: "emotion history" },
+    ],
+    stack: ["React", "Python", "Flask", "DeepFace", "OpenCV", "SQLite"],
+    repo: "https://github.com/A-yogendra/EmotionBasedRecommendationSystem",
+    visual: "emotion",
+  },
+  {
+    id: "orchestrator",
+    name: "Microservices Health Orchestrator",
+    label: "devops",
+    confidence: "0.94",
+    tagline: "Watches a fleet of services, predicts trouble, and heals it automatically.",
+    description:
+      "Collects CPU, memory, error-rate and latency per service, classifies health as healthy, degraded or critical, spots worsening trends before they fail, and decides on a healing action such as restarting or scaling a container, with a live dashboard.",
+    proof: [
+      { value: "4", text: "metrics tracked per service" },
+      { value: "3", text: "health states" },
+      { value: "Auto", text: "healing decisions" },
+    ],
+    stack: ["Python", "FastAPI", "scikit-learn", "Docker", "Chart.js"],
+    repo: "https://github.com/A-yogendra/Container-and-Microservices-Health-Orchestrator",
+    visual: "orchestrator",
+  },
+];
+
+export const research = {
+  title: "Face Detection and Counting in Crowded Environments",
+  venue: "ICCPCT 2024",
+  venueLong: "International Conference on Circuits, Power, and Computing Technologies",
+  text: "Real-time detection and counting of faces in dense crowds, where faces are small, partly hidden and badly lit. Built with OpenCV, TensorFlow and MTCNN.",
+  stack: ["OpenCV", "TensorFlow", "MTCNN", "Python"],
+};
+
+export const toolkit: { group: string; items: string[] }[] = [
+  { group: "Languages", items: ["Java", "JavaScript", "TypeScript", "Python", "C#", "C++"] },
+  { group: "Frontend", items: ["React", "Tailwind CSS", "HTML", "CSS", "Bootstrap"] },
+  { group: "Backend", items: ["Node.js", "Express", "ASP.NET Core", "Flask", "FastAPI", "REST APIs", "JWT"] },
+  { group: "Data", items: ["MongoDB", "SQL Server", "MySQL", "SQLite", "EF Core", "SQLAlchemy"] },
+  { group: "AI / CV", items: ["OpenCV", "TensorFlow", "DeepFace", "MTCNN", "scikit-learn"] },
+  { group: "Tools", items: ["Git", "GitHub Actions", "Docker", "Postman", "Power BI"] },
+];
+
+export const education = [
+  {
+    years: "2022 – 2026",
+    title: "B.Tech, Computer Science & Engineering",
+    place: "BV Raju Institute of Technology (BVRIT), Narsapur",
+    note: "CGPA 8.78",
+  },
+  {
+    years: "2023 – now",
+    title: "Industry Ready Certification, Full-stack Development",
+    place: "NxtWave Disruptive Technologies",
+    note: "",
+  },
+  {
+    years: "GATE",
+    title: "GATE qualified",
+    place: "Graduate Aptitude Test in Engineering, Computer Science",
+    note: "",
+  },
+  {
+    years: "2020 – 2022",
+    title: "Intermediate, MPC",
+    place: "Sri Chaitanya Junior College, Hyderabad",
+    note: "94.9%",
+  },
+];
