@@ -49,13 +49,13 @@ export const projects: Project[] = [
     confidence: "0.98",
     tagline: "One place for a student's academics, wellness and money.",
     description:
-      "A MERN platform with three modules behind a single login: courses and assignments, daily health and wellness tracking, and budgets and expenses. JWT authentication, role-based access, file uploads and an admin console with analytics and activity logs.",
+      "A MERN platform with three modules behind a single login: study hours, active minutes and spending against a monthly budget, each with charts and file attachments. JWT auth, role-based access, hardened uploads, and an admin console with user management and an activity log.",
     proof: [
       { value: "3", text: "modules behind one login" },
-      { value: "2", text: "roles with protected routes" },
+      { value: "10", text: "API tests on in-memory MongoDB" },
       { value: "JWT", text: "auth + bcrypt password hashing" },
     ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Multer"],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Jest"],
     repo: "https://github.com/A-yogendra/tri-pillar-platform",
     visual: "tripillar",
   },
