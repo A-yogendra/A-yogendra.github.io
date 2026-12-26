@@ -22,7 +22,7 @@ export type Project = {
   stack: string[];
   repo: string;
   /** another version of the same project */
-  variant?: { label: string; repo: string };
+  variant?: { label: string; repo: string; demo?: { src: string; poster: string; seconds: number } };
   visual: "insuresure" | "tripillar" | "emotion" | "orchestrator";
   /** screen recording of the app running locally */
   demo: { src: string; poster: string; seconds: number };
@@ -44,7 +44,11 @@ export const projects: Project[] = [
     ],
     stack: ["ASP.NET Core 8 MVC", "C#", "EF Core", "SQL Server", "OpenCvSharp", "QuestPDF", "xUnit"],
     repo: "https://github.com/A-yogendra/InsureSure",
-    variant: { label: "React + Web API version", repo: "https://github.com/A-yogendra/insuresure-react" },
+    variant: {
+      label: "React + Web API version",
+      repo: "https://github.com/A-yogendra/insuresure-react",
+      demo: { src: "/videos/insuresure-react.mp4", poster: "/videos/insuresure-react-poster.jpg", seconds: 62 },
+    },
     visual: "insuresure",
     demo: { src: "/videos/insuresure.mp4", poster: "/videos/insuresure-poster.jpg", seconds: 46 },
   },

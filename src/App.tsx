@@ -196,9 +196,10 @@ function Hero() {
 }
 
 function ProjectMedia({ p }: { p: Project }) {
-  const [mode, setMode] = useState<"overview" | "demo">("overview");
+  type Mode = "overview" | "demo" | "variant";
+  const [mode, setMode] = useState<Mode>("overview");
   const Visual = visuals[p.visual];
-  const tab = (m: "overview" | "demo", label: string) => (
+  const tab = (m: Mode, label: string) => (
     <button
       type="button"
       role="tab"
@@ -209,11 +210,18 @@ function ProjectMedia({ p }: { p: Project }) {
       {label}
     </button>
   );
+  const variantDemo = p.variant?.demo;
+  const clip = mode === "variant" && variantDemo ? variantDemo : p.demo;
+  const caption =
+    mode === "variant"
+      ? "The React + Web API version, running on my machine. No sound."
+      : "Screen recording of the app running on my machine, no sound.";
   return (
     <div>
-      <div className="mb-3 inline-flex gap-1 rounded-[3px] border border-line bg-panel p-1" role="tablist" aria-label={`${p.name} preview`}>
+      <div className="mb-3 inline-flex flex-wrap gap-1 rounded-[3px] border border-line bg-panel p-1" role="tablist" aria-label={`${p.name} preview`}>
         {tab("overview", "Overview")}
-        {tab("demo", `Watch demo · ${p.demo.seconds}s`)}
+        {tab("demo", variantDemo ? `MVC · ${p.demo.seconds}s` : `Watch demo · ${p.demo.seconds}s`)}
+        {variantDemo ? tab("variant", `React · ${variantDemo.seconds}s`) : null}
       </div>
       {mode === "overview" ? (
         <Visual />
@@ -221,9 +229,9 @@ function ProjectMedia({ p }: { p: Project }) {
         <figure>
           <div className="overflow-hidden rounded-[3px] border border-line bg-ink shadow-[0_18px_40px_-24px_rgba(13,16,20,0.35)]">
             <video
-              key={p.demo.src}
-              src={p.demo.src}
-              poster={p.demo.poster}
+              key={clip.src}
+              src={clip.src}
+              poster={clip.poster}
               controls
               autoPlay
               muted
@@ -231,10 +239,10 @@ function ProjectMedia({ p }: { p: Project }) {
               preload="metadata"
               className="block aspect-[16/10] w-full bg-ink"
             >
-              Your browser cannot play this video. <a href={p.demo.src}>Download it</a> instead.
+              Your browser cannot play this video. <a href={clip.src}>Download it</a> instead.
             </video>
           </div>
-          <figcaption className="mt-2.5 font-mono text-[11px] text-ink-3">Screen recording of the app running on my machine, no sound.</figcaption>
+          <figcaption className="mt-2.5 font-mono text-[11px] text-ink-3">{caption}</figcaption>
         </figure>
       )}
     </div>
