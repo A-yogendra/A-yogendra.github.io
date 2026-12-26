@@ -284,6 +284,15 @@ function Work() {
                     <GitHub /> View the code
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
+                  {p.variant ? (
+                    <a
+                      href={p.variant.repo}
+                      className="group mt-3 flex w-fit items-center gap-2 text-[15px] font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+                    >
+                      <GitHub /> {p.variant.label}
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  ) : null}
                 </div>
                 <div className="lg:col-span-7 lg:pt-2">
                   <ProjectMedia p={p} />
