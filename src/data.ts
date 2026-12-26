@@ -22,6 +22,8 @@ export type Project = {
   stack: string[];
   repo: string;
   visual: "insuresure" | "tripillar" | "emotion" | "orchestrator";
+  /** screen recording of the app running locally */
+  demo: { src: string; poster: string; seconds: number };
 };
 
 export const projects: Project[] = [
@@ -41,6 +43,7 @@ export const projects: Project[] = [
     stack: ["ASP.NET Core 8 MVC", "C#", "EF Core", "SQL Server", "OpenCvSharp", "QuestPDF", "xUnit"],
     repo: "https://github.com/A-yogendra/InsureSure",
     visual: "insuresure",
+    demo: { src: "/videos/insuresure.mp4", poster: "/videos/insuresure-poster.jpg", seconds: 46 },
   },
   {
     id: "tripillar",
@@ -58,6 +61,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Jest"],
     repo: "https://github.com/A-yogendra/tri-pillar-platform",
     visual: "tripillar",
+    demo: { src: "/videos/tripillar.mp4", poster: "/videos/tripillar-poster.jpg", seconds: 45 },
   },
   {
     id: "emotion",
@@ -75,6 +79,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "FastAPI", "DeepFace", "TensorFlow", "SQLite", "Docker"],
     repo: "https://github.com/A-yogendra/EmotionBasedRecommendationSystem",
     visual: "emotion",
+    demo: { src: "/videos/moodmatch.mp4", poster: "/videos/moodmatch-poster.jpg", seconds: 35 },
   },
   {
     id: "orchestrator",
@@ -92,6 +97,7 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "scikit-learn", "React", "TypeScript", "Chart.js", "Docker"],
     repo: "https://github.com/A-yogendra/Container-and-Microservices-Health-Orchestrator",
     visual: "orchestrator",
+    demo: { src: "/videos/orchestrator.mp4", poster: "/videos/orchestrator-poster.jpg", seconds: 33 },
   },
 ];
 

@@ -4,7 +4,7 @@ import { Crowd } from "./components/Crowd";
 import { Detect } from "./components/Detect";
 import { ArrowDown, ArrowUpRight, GitHub, LinkedIn, Mail } from "./components/Icons";
 import { visuals } from "./components/Visuals";
-import { education, profile, projects, research, toolkit } from "./data";
+import { education, profile, projects, research, toolkit, type Project } from "./data";
 
 const YEAR = new Date().getFullYear();
 const wrap = "mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12";
@@ -195,6 +195,52 @@ function Hero() {
   );
 }
 
+function ProjectMedia({ p }: { p: Project }) {
+  const [mode, setMode] = useState<"overview" | "demo">("overview");
+  const Visual = visuals[p.visual];
+  const tab = (m: "overview" | "demo", label: string) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={mode === m}
+      onClick={() => setMode(m)}
+      className={`rounded-[2px] px-3 py-1.5 text-[13px] font-medium transition-colors ${mode === m ? "bg-ink text-ground" : "text-ink-2 hover:text-ink"}`}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <div>
+      <div className="mb-3 inline-flex gap-1 rounded-[3px] border border-line bg-panel p-1" role="tablist" aria-label={`${p.name} preview`}>
+        {tab("overview", "Overview")}
+        {tab("demo", `Watch demo · ${p.demo.seconds}s`)}
+      </div>
+      {mode === "overview" ? (
+        <Visual />
+      ) : (
+        <figure>
+          <div className="overflow-hidden rounded-[3px] border border-line bg-ink shadow-[0_18px_40px_-24px_rgba(13,16,20,0.35)]">
+            <video
+              key={p.demo.src}
+              src={p.demo.src}
+              poster={p.demo.poster}
+              controls
+              autoPlay
+              muted
+              playsInline
+              preload="metadata"
+              className="block aspect-[16/10] w-full bg-ink"
+            >
+              Your browser cannot play this video. <a href={p.demo.src}>Download it</a> instead.
+            </video>
+          </div>
+          <figcaption className="mt-2.5 font-mono text-[11px] text-ink-3">Screen recording of the app running on my machine, no sound.</figcaption>
+        </figure>
+      )}
+    </div>
+  );
+}
+
 function Work() {
   return (
     <section id="work" className="border-t border-line py-24 sm:py-32">
@@ -208,7 +254,6 @@ function Work() {
 
         <div className="mt-20 space-y-28 sm:space-y-36">
           {projects.map((p) => {
-            const Visual = visuals[p.visual];
             return (
               <article key={p.id} id={p.id} className="grid gap-10 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-5">
@@ -241,7 +286,7 @@ function Work() {
                   </a>
                 </div>
                 <div className="lg:col-span-7 lg:pt-2">
-                  <Visual />
+                  <ProjectMedia p={p} />
                 </div>
               </article>
             );
