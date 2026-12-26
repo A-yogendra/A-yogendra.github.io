@@ -34,7 +34,7 @@ export const projects: Project[] = [
     description:
       "Customers buy and renew policies, file claims with bills and documents, and get a readiness score before they submit. A rules engine checks eligibility, waiting periods, exclusions and payouts; OpenCV flags blurry or dark scans; officers review a queue and approve with a PDF report.",
     proof: [
-      { value: "89", text: "automated tests passing" },
+      { value: "91", text: "automated tests passing" },
       { value: "43/43", text: "problem scenarios detected" },
       { value: "22", text: "domain entities, 3 user roles" },
     ],
@@ -66,13 +66,13 @@ export const projects: Project[] = [
     confidence: "0.96",
     tagline: "Reads your expression from the webcam, then picks music and content to match.",
     description:
-      "DeepFace classifies the face in a webcam frame as happy, sad, angry, neutral and more. The app turns that into music, quote and video suggestions, keeps an emotion history per user, and gives admins a dashboard to manage recommendations.",
+      "The browser captures one frame from the webcam; DeepFace finds the face and scores seven emotions. The app turns the strongest one into music, video and activity suggestions, keeps a private mood history per user, and gives admins a page to manage recommendations.",
     proof: [
       { value: "7", text: "emotions classified" },
-      { value: "Live", text: "webcam capture" },
-      { value: "Per-user", text: "emotion history" },
+      { value: "bcrypt", text: "hashed passwords + JWT auth" },
+      { value: "8", text: "API tests" },
     ],
-    stack: ["React", "Python", "Flask", "DeepFace", "OpenCV", "SQLite"],
+    stack: ["React", "TypeScript", "FastAPI", "DeepFace", "TensorFlow", "SQLite", "Docker"],
     repo: "https://github.com/A-yogendra/EmotionBasedRecommendationSystem",
     visual: "emotion",
   },
@@ -85,11 +85,11 @@ export const projects: Project[] = [
     description:
       "Collects CPU, memory, error-rate and latency per service, classifies health as healthy, degraded or critical, spots worsening trends before they fail, and decides on a healing action such as restarting or scaling a container, with a live dashboard.",
     proof: [
-      { value: "4", text: "metrics tracked per service" },
-      { value: "3", text: "health states" },
-      { value: "Auto", text: "healing decisions" },
+      { value: "17", text: "pytest tests" },
+      { value: "Live", text: "WebSocket dashboard" },
+      { value: "ML", text: "IsolationForest anomaly detection" },
     ],
-    stack: ["Python", "FastAPI", "scikit-learn", "Docker", "Chart.js"],
+    stack: ["Python", "FastAPI", "scikit-learn", "React", "TypeScript", "Chart.js", "Docker"],
     repo: "https://github.com/A-yogendra/Container-and-Microservices-Health-Orchestrator",
     visual: "orchestrator",
   },
